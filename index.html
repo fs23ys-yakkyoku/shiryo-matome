@@ -5,7 +5,7 @@
 <meta name="claude:search" content="調剤薬局の鑑査台で使う参照ツール。薬の名前を入れると、用法の指定・配合剤や吸入薬の標準用法・特殊条件の注意・疾患禁忌が1枚にまとまって出る。資料ごとの一覧表も同じデザインで見られる。白地に黒い見出し、禁忌は赤の、紙の掲示物と同じ色づかい。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=cb9e25ea">
+<link rel="stylesheet" href="common.css?v=b7583f8a">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f8fafc,#101213);--pane:light-dark(#fff,#181b1c);--ink:light-dark(#1a1a1a,#ececea);--mut:light-dark(#5f6366,#a3a8ab);--line:light-dark(#d9d9d6,#2e3335);--zeb:light-dark(#f6f6f4,#1d2122);--head:#0E5E63;--red:light-dark(#c0392b,#ff7b6e);--redbg:light-dark(#fdecea,#3a1a17);--blue:light-dark(#1f4e9e,#8fb3ff);--hl:light-dark(#fff1a8,#4a4210);--sel:light-dark(#e9f0fb,#1d2a3d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -248,6 +248,9 @@ mark{background:var(--hl);color:inherit;padding:0 1px}
 .shcd.sub .shcl{color:var(--mut)}.shcd.sub .shcv{font-size:22px;color:var(--ink)}
 .shcd.none{background:var(--zeb);border-color:var(--line)}.shcd.none .shcv{color:var(--mut)}
 .shr{border-collapse:collapse;margin:6px 0;font-size:16px}.shr th{text-align:left;padding:4px 12px 4px 0;white-space:nowrap}.shr td{padding:4px 12px 4px 0}.shr b{font-size:18px}
+.shnone{display:flex;flex-direction:column;gap:2px;margin:10px 0;padding:12px 16px;border-radius:10px;border:2px solid var(--mut);background:var(--zeb)}.shnone b{font-size:20px}.shnone span{color:var(--mut);font-size:13.5px}
+.shadh{margin:16px 0 2px;font-size:16px;color:var(--blue)}.shadh small{display:block;font-weight:400;color:var(--mut);font-size:12.5px}
+.she.adult .shcd{background:var(--sel);border-color:light-dark(#b8c9e6,#33476a)}.she.adult .shcd .shcv{color:var(--blue)}.she.adult .shcl{color:var(--blue)}
 .shdv{margin:2px 0;font-weight:700}.shn{margin:4px 0;font-size:13.5px}.shout{font-weight:700;color:var(--mut)}.sho{margin:4px 0}.shtot{margin:6px 0;font-size:15px}
 .sht{border-collapse:collapse;margin:6px 0;font-size:13.5px}.sht th,.sht td{border:1px solid var(--line);padding:3px 8px;text-align:left}
 .shj{border-radius:5px;padding:8px 12px;margin:8px 0 4px;font-size:15px}.shj.ok{background:light-dark(#dcf1e3,#173a26);border:1.5px solid #1e8449}.shj.ng{background:var(--redbg);border:1.5px solid var(--red);color:var(--red)}.shj.dv{background:light-dark(#fff4d6,#3a2f12);border:1.5px solid light-dark(#c98a00,#e0b040)}
@@ -256,8 +259,8 @@ mark{background:var(--hl);color:inherit;padding:0 1px}
 .shext{margin-top:18px}.shext summary{cursor:pointer;font-weight:700;margin-bottom:8px}
 </style>
 <main class="list" id="list"></main>
-<script src="shouni_calc.js?v=cb9e25ea"></script>
-<script src="shouni.js?v=cb9e25ea"></script>
+<script src="shouni_calc.js?v=b7583f8a"></script>
+<script src="shouni.js?v=b7583f8a"></script>
 
 <script>
 {
@@ -282,7 +285,7 @@ try{localStorage.removeItem("kansa-recent")}catch(e){}
 
 /* ---------- 読み込み ---------- */
 (async()=>{try{
- const res=await fetch("data.json?v=cb9e25ea");const rd=res.body.getReader();let got=0,ch=[];
+ const res=await fetch("data.json?v=b7583f8a");const rd=res.body.getReader();let got=0,ch=[];
  for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$("#load").textContent=`データを読み込んでいます… ${(got/1e6).toFixed(1)} MB`}
  const buf=new Uint8Array(got);let o=0;for(const c of ch){buf.set(c,o);o+=c.length}
  D=JSON.parse(new TextDecoder().decode(buf));P=D.P;
