@@ -17,7 +17,7 @@
   function load() {
     if (S.data || S.loading) return;
     S.loading = true;
-    fetch('shouni_data.json?v=df840e46', { cache: 'no-store' })
+    fetch('shouni_data.json?v=a4e4c395', { cache: 'no-store' })
       .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then((d) => { S.data = d; S.data.products.forEach((p) => { p.key = nz(p.product_name) + '|' + nz(p.ingredient); }); })
       .catch(() => { S.failed = true; })
