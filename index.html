@@ -5,7 +5,7 @@
 <meta name="claude:search" content="調剤薬局の鑑査台で使う参照ツール。薬の名前を入れると、用法の指定・配合剤や吸入薬の標準用法・特殊条件の注意・疾患禁忌が1枚にまとまって出る。資料ごとの一覧表も同じデザインで見られる。白地に黒い見出し、禁忌は赤の、紙の掲示物と同じ色づかい。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=a9b0d9c7">
+<link rel="stylesheet" href="common.css?v=1c6daa1e">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f8fafc,#101213);--pane:light-dark(#fff,#181b1c);--ink:light-dark(#1a1a1a,#ececea);--mut:light-dark(#5f6366,#a3a8ab);--line:light-dark(#d9d9d6,#2e3335);--zeb:light-dark(#f6f6f4,#1d2122);--head:#0E5E63;--red:light-dark(#c0392b,#ff7b6e);--redbg:light-dark(#fdecea,#3a1a17);--blue:light-dark(#1f4e9e,#8fb3ff);--hl:light-dark(#fff1a8,#4a4210);--sel:light-dark(#e9f0fb,#1d2a3d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -259,8 +259,8 @@ mark{background:var(--hl);color:inherit;padding:0 1px}
 .shext{margin-top:18px}.shext summary{cursor:pointer;font-weight:700;margin-bottom:8px}
 </style>
 <main class="list" id="list"></main>
-<script src="shouni_calc.js?v=a9b0d9c7"></script>
-<script src="shouni.js?v=a9b0d9c7"></script>
+<script src="shouni_calc.js?v=1c6daa1e"></script>
+<script src="shouni.js?v=1c6daa1e"></script>
 
 <script>
 {
@@ -285,7 +285,7 @@ try{localStorage.removeItem("kansa-recent")}catch(e){}
 
 /* ---------- 読み込み ---------- */
 (async()=>{try{
- const res=await fetch("data.json?v=a9b0d9c7");const rd=res.body.getReader();let got=0,ch=[];
+ const res=await fetch("data.json?v=1c6daa1e");const rd=res.body.getReader();let got=0,ch=[];
  for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$("#load").textContent=`データを読み込んでいます… ${(got/1e6).toFixed(1)} MB`}
  const buf=new Uint8Array(got);let o=0;for(const c of ch){buf.set(c,o);o+=c.length}
  D=JSON.parse(new TextDecoder().decode(buf));P=D.P;
