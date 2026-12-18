@@ -5,7 +5,7 @@
 <meta name="claude:search" content="調剤薬局の鑑査台で使う参照ツール。薬の名前を入れると、用法の指定・配合剤や吸入薬の標準用法・特殊条件の注意・疾患禁忌が1枚にまとまって出る。資料ごとの一覧表も同じデザインで見られる。白地に黒い見出し、禁忌は赤の、紙の掲示物と同じ色づかい。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=7b4791f6">
+<link rel="stylesheet" href="common.css?v=9d97a6f2">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f8fafc,#101213);--pane:light-dark(#fff,#181b1c);--ink:light-dark(#1a1a1a,#ececea);--mut:light-dark(#5f6366,#a3a8ab);--line:light-dark(#d9d9d6,#2e3335);--zeb:light-dark(#f6f6f4,#1d2122);--head:#0E5E63;--red:light-dark(#c0392b,#ff7b6e);--redbg:light-dark(#fdecea,#3a1a17);--blue:light-dark(#1f4e9e,#8fb3ff);--hl:light-dark(#fff1a8,#4a4210);--sel:light-dark(#e9f0fb,#1d2a3d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -323,8 +323,8 @@ mark{background:var(--hl);color:inherit;padding:0 1px}
 .shext{margin-top:18px}.shext summary{cursor:pointer;font-weight:700;margin-bottom:8px}
 </style>
 <main class="list" id="list"></main>
-<script src="shouni_calc.js?v=7b4791f6"></script>
-<script src="shouni.js?v=7b4791f6"></script>
+<script src="shouni_calc.js?v=9d97a6f2"></script>
+<script src="shouni.js?v=9d97a6f2"></script>
 
 <script>
 {
@@ -349,7 +349,7 @@ try{localStorage.removeItem("kansa-recent")}catch(e){}
 
 /* ---------- 読み込み ---------- */
 (async()=>{try{
- const res=await fetch("data.json?v=7b4791f6");const rd=res.body.getReader();let got=0,ch=[];
+ const res=await fetch("data.json?v=9d97a6f2");const rd=res.body.getReader();let got=0,ch=[];
  for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$("#load").textContent=`データを読み込んでいます… ${(got/1e6).toFixed(1)} MB`}
  const buf=new Uint8Array(got);let o=0;for(const c of ch){buf.set(c,o);o+=c.length}
  D=JSON.parse(new TextDecoder().decode(buf));P=D.P;
@@ -576,12 +576,12 @@ jin:{rows:()=>(D.RN?D.RN.items:[]).map((r,i)=>[r,i]).filter(([r])=>hit(r.gn,r.br
    `<p class="foot">出典：${esc(S.jsnp?.name)}（${esc(S.jsnp?.ed)}）<a href="${esc(S.jsnp?.url)}" target="_blank" rel="noopener">PDF</a>。学会は、引用・転載は改変せず出典を明記すること、改訂版が出た時点で旧版は失効することを求めています。${esc(S.jsn?.name)}（日本腎臓学会ほか、${esc(S.jsn?.ed)}）<a href="${esc(S.jsn?.url)}" target="_blank" rel="noopener">PDF</a>。採用薬は成分名と剤形で照合しています（配合剤・注射剤・徐放剤など剤形が違う行は載せていません）。</p>`}},
 ippo:{rows:()=>(D.IP?D.IP.items:[]).map((r,i)=>[r,i]).filter(([r])=>hit(...r.pi.map(i=>P[i].n),...r.pi.map(i=>P[i].gn||""),r.ip.why,r.fn.why,...(r.tg||[]))),f:()=>({a:"all",b:"all",k:"all"}),
  view(rs){const f=F.ippo;rs=FL.ippo(rs,f).sort((a,b)=>kn(P[a[0].pi[0]].n).localeCompare(kn(P[b[0].pi[0]].n),"ja"));
-  const kaJ=r=>{const j=((P[r.pi[0]].ka||{}).j||[])[0];return j&&j.j?`<span class="kj ${/^○/.test(j.j)?"o":/^△/.test(j.j)?"t":/^×/.test(j.j)?"x":"q"}">${esc(j.j)}</span>`:""};
+  const kaJ=r=>{const j=((P[r.pi[0]].ka||{}).j||[])[0];return j&&j.j?`<span class="kj x">${esc(j.j)}</span>`:""};
   const cell=z=>`${ipJ(z.lv)}<br><small>${esc(z.why)}</small>`;
   return head("一包化・粉砕（内服の採用薬）","電子添文（添付文書）の「適用上の注意」「取扱い上の注意」「性状」などに書かれていることから区分しています。「記載なし」は制限の記載がないという意味で、してよいという意味ではありません。行を押すとその薬の1枚を開きます。",D.IP&&D.IP.made?D.IP.made.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,"$1年$2月$3日作成"):"")+
   `<div class="ipf"><span>一包化</span>${chips("a",[["all","すべて"],["不可","不可"],["条件つき","条件つき"],["記載なし","記載なし"]],f.a)}</div><div class="ipf"><span>粉砕</span>${chips("b",[["all","すべて"],["不可","不可"],["条件つき","条件つき"],["剤形","剤形（徐放・腸溶など）"],["注意","かまずに"],["散剤など","散剤など"],["記載なし","記載なし"]],f.b)}</div>`+chips("k",[["all","すべて"],...GYO.map(g=>[g,g==="他"?"英字・その他":g])],f.k)+
-  tbl(["行","薬品名","一包化","粉砕","添付文書の原文","加算の資料<br><small>自家製剤</small>"],(sl=>{const gc=gyoCells(sl,null,x=>P[x[0].pi[0]].n);return sl.map(([r],x)=>{const q=[...r.ip.q,...r.fn.q.filter(a=>!r.ip.q.some(b=>b[1]===a[1]))];return `<tr class="go${gc[x]?" gs":""}" data-i="${r.pi[0]}">${gc[x]}<td class="nm">${nmh(P[r.pi[0]].n)}${(r.tg||[]).length?`<br>${r.tg.map(t=>plain(t)).join("")}`:""}</td><td style="min-width:150px">${cell(r.ip)}</td><td style="min-width:150px">${cell(r.fn)}</td><td style="min-width:220px">${q.length?`<details class="ipq"><summary>原文 ${q.length} 件</summary>${ipQ(q)}</details>`:""}</td><td class="ct">${kaJ(r)}</td></tr>`}).join("")})(rs.slice(0,lim)),rs.length)+
-  `<p class="foot">区分　一包化：不可＝「一包化調剤を避ける」「分包しない」「服用直前までPTPシートから取り出さない」「PTPシートのまま保存」などの記載／条件つき＝特定の薬との一包化・配合を避ける、分包後・取り出した後の保存の条件、自動分包機の注意など。粉砕：不可＝「砕かない」「すりつぶさない」「カプセルを開けない」などの記載／条件つき＝条件つきで砕かない記載／剤形＝粉砕の記載はないが、販売名・一般的名称・性状に徐放・腸溶・舌下・軟カプセルなどとある製剤／かまずに＝「かまずに服用」の記載だけ。〈錠〉〈細粒〉などの見出しの下の記載は、その剤形の品目にだけ使っています。抗がん剤の粉砕時の曝露は添付文書に記載がないため載せていません。加算の資料（自家製剤）は加算対象薬リストの判定で、別の資料です（食い違うことがあります）。XMLが見つからなかった品目は「XMLなし」。</p>`}},
+  tbl(["行","薬品名","一包化","粉砕","添付文書の原文","自家製剤加算<br><small>加算対象薬リスト</small>"],(sl=>{const gc=gyoCells(sl,null,x=>P[x[0].pi[0]].n);return sl.map(([r],x)=>{const q=[...r.ip.q,...r.fn.q.filter(a=>!r.ip.q.some(b=>b[1]===a[1]))];return `<tr class="go${gc[x]?" gs":""}" data-i="${r.pi[0]}">${gc[x]}<td class="nm">${nmh(P[r.pi[0]].n)}${(r.tg||[]).length?`<br>${r.tg.map(t=>plain(t)).join("")}`:""}</td><td style="min-width:150px">${cell(r.ip)}</td><td style="min-width:150px">${cell(r.fn)}</td><td style="min-width:220px">${q.length?`<details class="ipq"><summary>原文 ${q.length} 件</summary>${ipQ(q)}</details>`:""}</td><td class="ct">${kaJ(r)}</td></tr>`}).join("")})(rs.slice(0,lim)),rs.length)+
+  `<p class="foot">区分　一包化：不可＝「一包化調剤を避ける」「分包しない」「服用直前までPTPシートから取り出さない」「PTPシートのまま保存」などの記載／条件つき＝特定の薬との一包化・配合を避ける、分包後・取り出した後の保存の条件、自動分包機の注意など。粉砕：不可＝「砕かない」「すりつぶさない」「カプセルを開けない」などの記載／条件つき＝条件つきで砕かない記載／剤形＝粉砕の記載はないが、販売名・一般的名称・性状に徐放・腸溶・舌下・軟カプセルなどとある製剤／かまずに＝「かまずに服用」の記載だけ。〈錠〉〈細粒〉などの見出しの下の記載は、その剤形の品目にだけ使っています。抗がん剤の粉砕時の曝露は添付文書に記載がないため載せていません。「自家製剤加算（加算対象薬リスト）」の欄は、自家製剤加算が取れるかの判定です（○散剤なし＝同じ成分の散剤がなく、粉砕すれば加算の対象）。粉砕の可否は「粉砕」と「添付文書の原文」の欄を見てください。加算対象薬リストと添付文書が食い違うときは、添付文書を正とします。XMLが見つからなかった品目は「XMLなし」。</p>`}},
 kinki:{rows:()=>P.filter(p=>p.kc&&hit(p.n,p.gn,p.cls)),f:()=>({d:new Set(),r:"all",k:"all",rx:[],rxx:[]}),
  view(rs){const f=F.kinki,H=D.H;
   rs=rs.filter(p=>(f.r==="all"||(f.r==="内服"?p.rt==="内服":p.rt!=="内服"))&&(!f.d.size||[...f.d].some(i=>p.kc[i]))&&(f.k==="all"||gyo(p.n)===f.k)).sort((a,b)=>kn(a.n).localeCompare(kn(b.n),"ja"));
