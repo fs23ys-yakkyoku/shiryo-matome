@@ -576,17 +576,17 @@ jin:{rows:()=>(D.RN?D.RN.items:[]).map((r,i)=>[r,i]).filter(([r])=>hit(r.gn,r.br
    (r.notes&&r.notes.length?`<details><summary>注記</summary>${r.notes.map(n=>`<p>${esc(n)}</p>`).join("")}</details>`:"")+`</article>`}).join("")+`</div>`+
    (rs.length>lim?`<button class="more" id="more" type="button">さらに表示（残り ${rs.length-lim} 件）</button>`:"")+
    `<p class="foot">出典：${esc(S.jsnp?.name)}（${esc(S.jsnp?.ed)}）<a href="${esc(S.jsnp?.url)}" target="_blank" rel="noopener">PDF</a>。学会は、引用・転載は改変せず出典を明記すること、改訂版が出た時点で旧版は失効することを求めています。${esc(S.jsn?.name)}（日本腎臓学会ほか、${esc(S.jsn?.ed)}）<a href="${esc(S.jsn?.url)}" target="_blank" rel="noopener">PDF</a>。採用薬は成分名と剤形で照合しています（配合剤・注射剤・徐放剤など剤形が違う行は載せていません）。</p>`}},
-kasan:{rows:()=>{if(!D.KA)return[];const s=(F.kasan||{}).s||"j";if(s==="now"||s==="todo")return (s==="now"?KANOW:KATODO).map((a,i)=>[{n:a[0],pt:a[1],when:a[2],rec:a[3]||"",miss:a[4]||"",how:a[2],note:a[3]||"",cat:a[a.length-1]},i]).filter(([r])=>hit(r.n,r.pt,r.when,r.rec,r.miss));return (D.KA[s]||[]).map((r,i)=>[r,i]).filter(([r])=>hit(r.n,r.ing,r.cat,r.ok,r.chk,r.mat,r.why,r.pow,r.liq,...(r.pi||[]).map(i=>P[i].n),...(r.pi||[]).map(i=>P[i].gn||"")))},f:()=>({s:"j",v:"all",k:"all"}),
+kasan:{rows:()=>{if(!D.KA)return[];const s=(F.kasan||{}).s||"j";if(s==="now"||s==="todo")return (s==="now"?KANOW:KATODO).map((a,i)=>[{n:a[0],pt:a[1],when:a[2],rec:a[3]||"",miss:a[4]||"",how:a[2],note:a[3]||"",cat:a[a.length-1]},i]).filter(([r])=>hit(r.n,r.pt,r.when,r.rec,r.miss));return (D.KA[s]||[]).map((r,i)=>[r,i]).filter(([r])=>hit(r.n,r.ing,r.cat,r.ok,r.chk,r.mat,r.why,r.pow,r.liq,r.cue,r.ask,r.res,...(r.pi||[]).map(i=>P[i].n),...(r.pi||[]).map(i=>P[i].gn||"")))},f:()=>({s:"j",v:"all",k:"all"}),
  view(rs){const f=F.kasan,KA=D.KA;if(!KA)return head("加算","加算対象薬リストのデータがありません。","");
-  const S=[["j","自家製剤加算（粉砕）"],["h","特定薬剤管理指導加算1（ハイリスク薬）"],["r","特定薬剤管理指導加算3イ（RMP）"],["g","服用薬剤調整支援料1（減薬候補）"],["now","今算定している加算の取り方"],["todo","まだ算定できていない加算・点数"]];
+  const S=[["j","自家製剤加算（粉砕）"],["h","特定薬剤管理指導加算1（ハイリスク薬）"],["r","特定薬剤管理指導加算3イ（RMP）"],["g","服用薬剤調整支援料1（減薬候補）"],["y","薬学的有害事象等防止加算（見本例）"],["now","今算定している加算の取り方"],["todo","まだ算定できていない加算・点数"]];
   const nm=r=>(r.pi&&r.pi.length?P[r.pi[0]].n:r.n),tr=(r,x,gc,td)=>`<tr class="${r.pi&&r.pi.length?"go":""}${gc[x]?" gs":""}"${r.pi&&r.pi.length?` data-i="${r.pi[0]}"`:""}>${gc[x]}${td}</tr>`;
   const kj=j=>j?`<span class="kj ${/^○/.test(j)?"o":/^△/.test(j)?"t":/^×/.test(j)?"x":"q"}">${esc(j)}</span>`:"";
   const sm=t=>t?`<small class="b">${esc(t)}</small>`:"";
-  rs=FL.kasan(rs,f);if(f.s!=="now"&&f.s!=="todo")rs=rs.sort((a,b)=>kn(nm(a[0])).localeCompare(kn(nm(b[0])),"ja"));
+  rs=FL.kasan(rs,f);if(f.s!=="now"&&f.s!=="todo"&&f.s!=="y")rs=rs.sort((a,b)=>kn(nm(a[0])).localeCompare(kn(nm(b[0])),"ja"));
   const sl=rs.slice(0,lim),gc=gyoCells(sl,null,x=>nm(x[0]));
   const vs=(k,opts)=>`<div class="ipf"><span>判定</span>${chips("v",[["all","すべて"],...opts.map(o=>[k+":"+o[0],o[1]])],f.v.startsWith(k+":")?f.v:"all")}</div>`;
   const rules=(t,xs)=>`<details class="karule"><summary>${t}</summary>${xs.map(x=>`<p><b>${esc(x[0])}</b>：${esc(x[1])}</p>`).join("")}</details>`;
-  let h=head("加算（加算対象薬リスト）","自店舗採用薬の「加算対象薬リスト」を、加算ごとに一覧にしたものです（薬から引くの「④加算」と同じデータ）。行を押すとその薬の1枚を開きます。",KA.converted?`${esc(KA.converted)} 取り込み`:"")+`<h3 class="kh">薬から引く一覧</h3>`+chips("s",S.slice(0,4).map(([k,l])=>[k,`${l.replace(/（.*）/,"")}`]),f.s)+`<h3 class="kh">加算の取り方</h3>`+chips("s",S.slice(4).map(([k,l])=>[k,l]),f.s);
+  let h=head("加算（加算対象薬リスト）","自店舗採用薬の「加算対象薬リスト」を、加算ごとに一覧にしたものです（薬から引くの「④加算」と同じデータ）。行を押すとその薬の1枚を開きます。",KA.converted?`${esc(KA.converted)} 取り込み`:"")+`<h3 class="kh">薬から引く一覧</h3>`+chips("s",S.slice(0,5).map(([k,l])=>[k,`${l.replace(/（.*）/,"")}`]),f.s)+`<h3 class="kh">加算の取り方</h3>`+chips("s",S.slice(5).map(([k,l])=>[k,l]),f.s);
   if(f.s==="j"){
    h+=`<div class="kanote"><b>この表は「自家製剤加算が取れるか」の一覧です。粉砕してよいかの一覧ではありません。</b><br><span class="kj o">○散剤なし</span> 同じ成分の散剤・細粒・顆粒などが販売されていない → 医師の指示で粉砕すれば加算の対象<br><span class="kj x">×散剤あり</span> 同じ成分の散剤などが販売されている → 加算の対象外（粉砕できないという意味ではない）<br><span class="kj x">×粉砕不可</span> 粉砕できない製剤 → 加算の対象外<br>粉砕してよいかは「粉砕（添付文書）」の欄で確かめてください。加算対象薬リストと添付文書が食い違うときは、添付文書を正とします。</div>`+
    vs("j",[["○散剤なし","○散剤なし"],["×散剤あり","×散剤あり"],["×粉砕不可","×粉砕不可"],["要確認","要確認"],["gap","添付文書と食い違う"]])+chips("k",[["all","すべて"],...GYO.map(g=>[g,g==="他"?"英字・その他":g])],f.k)+
@@ -605,6 +605,10 @@ kasan:{rows:()=>{if(!D.KA)return[];const s=(F.kasan||{}).s||"j";if(s==="now"||s=
   else if(f.s==="g"){
    h+=chips("k",[["all","すべて"],...GYO.map(g=>[g,g==="他"?"英字・その他":g])],f.k)+
    tbl(["行","薬品名","狙い目の理由","提案の切り口","根拠"],sl.map(([r],x)=>tr(r,x,gc,`<td class="nm">${nmh(nm(r))}${sm(r.cat)}</td><td style="min-width:170px">${esc(r.why)}</td><td style="min-width:200px">${esc(r.how)}</td><td style="min-width:150px"><small class="b">${esc(r.src)}</small></td>`)).join(""),rs.length)+
+   rules("算定ルールの要点",KA.rules)}
+  else if(f.s==="y"){
+   h+=vs("y",[["○","○ 算定できる"],["△","△ 要確認"],["×","× 算定できない"]])+
+   tbl(["判定","分類","処方・患者の状況","気づいたきっかけ","照会・提案の内容","結果","薬歴の書き方の例","摘要欄（レセコン）の記載例"],sl.map(([r])=>`<tr><td class="ct">${kj(r.j)}</td><td class="nm" style="min-width:140px">${esc(r.cat)}</td><td style="min-width:220px">${esc(r.n)}</td><td style="min-width:140px">${esc(r.cue)}</td><td style="min-width:220px">${esc(r.ask)}</td><td style="min-width:160px"><b>${esc(r.res)}</b></td><td style="min-width:260px"><small class="b">${esc(r.rec)}</small></td><td style="min-width:240px"><small class="b">${esc(r.sum)}</small></td></tr>`).join(""),rs.length,true)+
    rules("算定ルールの要点",KA.rules)}
   else if(f.s==="now"){
    h+=`<div class="kanote">今この店舗で算定している加算・点数の一覧です。点数は令和8年6月1日施行の調剤報酬（介護保険は令和6年度介護報酬改定の単位）。<b>取り忘れが多い</b>と書いた項目は、病名の固定記載・アラート・薬歴テンプレートで毎回取れるようにしてください。「要確認」は厚生労働省の告示・通知原文、疑義解釈、地方厚生局で確認してから運用してください。</div>`+
