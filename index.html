@@ -586,7 +586,7 @@ kasan:{rows:()=>{if(!D.KA)return[];const s=(F.kasan||{}).s||"j";if(s==="now"||s=
   const sl=rs.slice(0,lim),gc=gyoCells(sl,null,x=>nm(x[0]));
   const vs=(k,opts)=>`<div class="ipf"><span>判定</span>${chips("v",[["all","すべて"],...opts.map(o=>[k+":"+o[0],o[1]])],f.v.startsWith(k+":")?f.v:"all")}</div>`;
   const rules=(t,xs)=>`<details class="karule"><summary>${t}</summary>${xs.map(x=>`<p><b>${esc(x[0])}</b>：${esc(x[1])}</p>`).join("")}</details>`;
-  let h=head("加算（加算対象薬リスト）","自店舗採用薬の「加算対象薬リスト」を、加算ごとに一覧にしたものです（薬から引くの「④加算」と同じデータ）。行を押すとその薬の1枚を開きます。",KA.converted?`${esc(KA.converted)} 取り込み`:"")+chips("s",S.map(([k,l])=>[k,`${l.replace(/（.*）/,"")}`]),f.s);
+  let h=head("加算（加算対象薬リスト）","自店舗採用薬の「加算対象薬リスト」を、加算ごとに一覧にしたものです（薬から引くの「④加算」と同じデータ）。行を押すとその薬の1枚を開きます。",KA.converted?`${esc(KA.converted)} 取り込み`:"")+`<h3 class="kh">薬から引く一覧</h3>`+chips("s",S.slice(0,4).map(([k,l])=>[k,`${l.replace(/（.*）/,"")}`]),f.s)+`<h3 class="kh">加算の取り方</h3>`+chips("s",S.slice(4).map(([k,l])=>[k,l]),f.s);
   if(f.s==="j"){
    h+=`<div class="kanote"><b>この表は「自家製剤加算が取れるか」の一覧です。粉砕してよいかの一覧ではありません。</b><br><span class="kj o">○散剤なし</span> 同じ成分の散剤・細粒・顆粒などが販売されていない → 医師の指示で粉砕すれば加算の対象<br><span class="kj x">×散剤あり</span> 同じ成分の散剤などが販売されている → 加算の対象外（粉砕できないという意味ではない）<br><span class="kj x">×粉砕不可</span> 粉砕できない製剤 → 加算の対象外<br>粉砕してよいかは「粉砕（添付文書）」の欄で確かめてください。加算対象薬リストと添付文書が食い違うときは、添付文書を正とします。</div>`+
    vs("j",[["○散剤なし","○散剤なし"],["×散剤あり","×散剤あり"],["×粉砕不可","×粉砕不可"],["要確認","要確認"],["gap","添付文書と食い違う"]])+chips("k",[["all","すべて"],...GYO.map(g=>[g,g==="他"?"英字・その他":g])],f.k)+
