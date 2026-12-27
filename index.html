@@ -534,7 +534,8 @@ function senView(rs,f){if(!SEN)return `<p class="cnt">${SENL===2?"選定療養�
   `<div id="senr">${senOut(x,f)}</div>`+
   `<div class="ipf"><span>計算</span>${chips("rule",[["now","今の計算（令和9年2月まで）"],["r9","令和9年3月からの計算"]],rule)}</div>`
   :`<p class="senw">下の一覧で薬を押すと、ここで計算します。</p>`)+`</section>`;
- h+=chips("a",[["first","採用薬を先に（すべて）"],["only","採用薬だけ"]],f.a||"first");
+ h+=chips("a",[["first","採用薬を先に（すべて）"],["only","採用薬だけ"]],f.a||"first")+chips("k",[["all","すべて"],...GYO.map(g=>[g,g==="他"?"英字・数字・その他":g])],f.k||"all");
+ if(f.k&&f.k!=="all")rs=rs.filter(([r])=>gyo(String(r.n).normalize("NFKC").replace(/^[\d.]+(mg|μg|%)?/,""))===f.k);
  const sl=rs.slice(0,lim);
  h+=tbl(["薬品名","1単位あたりの特別の料金（税込）","先発品の薬価","後発品の最高価格","価格差の1/2"],sl.map(([r])=>`<tr class="sen${r.i===f.sc?" on":""}" data-sc="${r.i}"><td class="nm">${nmh(r.n)}${r.a?'<span class="sena">採用</span>':""}<small class="b">${esc(r.s)}・${esc(r.g)}・${esc(r.m)}</small></td><td style="min-width:120px">${unit(r)}あたり ${per(r)}</td><td>${yen2(r.p)}円</td><td>${yen2(r.gx)}円</td><td>${yen2(r.h)}円</td></tr>`).join(""),rs.length);
  h+=`<p class="foot">出典：<a href="${esc(SEN.url)}" target="_blank" rel="noopener">${esc(SEN.src)}</a>。計算のしかたは厚生労働省の事務連絡「長期収載品の処方等又は調剤に係る選定療養における費用の計算方法について」（令和8年3月27日一部改正：1剤1日分ごとに算定告示の例で点数にして×10円×1.1。令和8年9月30日一部改正：令和9年3月1日から、価格差の1/2×全部の量を10円単位に端数処理して×1.1）によります。今の計算で1日分が15円以下のときは、算定告示の例により1点として計算しています。医療上の必要性があって先発品を出すとき、後発品の在庫がないときなどは、特別の料金はかかりません。<a href="${esc(SEN.page)}" target="_blank" rel="noopener">厚生労働省のページ</a></p>`;
