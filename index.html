@@ -7,7 +7,7 @@
 <meta name="claude:search" content="調剤薬局の鑑査台で使う参照ツール。薬の名前を入れると、用法の指定・配合剤や吸入薬の標準用法・特殊条件の注意・疾患禁忌が1枚にまとまって出る。資料ごとの一覧表も同じデザインで見られる。白地に黒い見出し、禁忌は赤の、紙の掲示物と同じ色づかい。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=5cf69d01">
+<link rel="stylesheet" href="common.css?v=1f0c4364">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f8fafc,#101213);--pane:light-dark(#fff,#181b1c);--ink:light-dark(#1a1a1a,#ececea);--mut:light-dark(#5f6366,#a3a8ab);--line:light-dark(#d9d9d6,#2e3335);--zeb:light-dark(#f6f6f4,#1d2122);--head:#0E5E63;--red:light-dark(#c0392b,#ff7b6e);--redbg:light-dark(#fdecea,#3a1a17);--blue:light-dark(#1f4e9e,#8fb3ff);--hl:light-dark(#fff1a8,#4a4210);--sel:light-dark(#e9f0fb,#1d2a3d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -346,8 +346,8 @@ mark{background:var(--hl);color:inherit;padding:0 1px}
 .shext{margin-top:18px}.shext summary{cursor:pointer;font-weight:700;margin-bottom:8px}
 </style>
 <main class="list" id="list"></main>
-<script src="shouni_calc.js?v=5cf69d01"></script>
-<script src="shouni.js?v=5cf69d01"></script>
+<script src="shouni_calc.js?v=1f0c4364"></script>
+<script src="shouni.js?v=1f0c4364"></script>
 
 <script>
 {
@@ -381,7 +381,7 @@ try{localStorage.removeItem("kansa-recent")}catch(e){}
 
 /* ---------- 読み込み ---------- */
 (async()=>{try{
- const res=await fetch("data.json?v=5cf69d01");const rd=res.body.getReader();let got=0,ch=[];
+ const res=await fetch("data.json?v=1f0c4364");const rd=res.body.getReader();let got=0,ch=[];
  for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$("#load").textContent=`データを読み込んでいます… ${(got/1e6).toFixed(1)} MB`}
  const buf=new Uint8Array(got);let o=0;for(const c of ch){buf.set(c,o);o+=c.length}
  D=JSON.parse(new TextDecoder().decode(buf));P=D.P;
@@ -796,16 +796,16 @@ sh:{k:"ippo",t:"外来服薬支援料1",pl:[["185点"],["月1回"],["同じ受�
 一包化した期間：○日分（○/○〜○/○）
 理由：【飲み忘れが多く、自己管理が難しい】ため。飲み忘れを防ぎ、服薬を続けやすくする。
 次に薬が必要な日：○/○`],
- ["naifuku","渡した薬をあとから粉砕","飲み込みにくくなり、持ってきてもらって粉砕したとき",[["△ 算定前に厚生局へ確認",1]],`【処方医の了解】
-○/○ ○○病院○○医師に電話。○/○に交付済みの【薬剤名】を粉砕してよいか確認し、了解を得た。
+ ["naifuku","渡した薬をあとから粉砕して一包化","自己管理が難しい人の薬を粉砕し、飲む時点ごとにまとめたとき",[["粉砕して渡しただけでは取れない",1],["△ 算定前に厚生局へ確認",1]],`【処方医の了解】
+○/○ ○○病院○○医師に電話。○/○に交付済みの【薬剤名】を粉砕し、飲む時点ごとに一包化することについて、治療上の必要性と服薬管理の支援の必要性を確認し、了解を得た。
 
 【服薬支援の内容と理由】
-相談：本人／家族より「【錠剤が飲み込みにくい】」
+相談：本人／家族より「【飲み忘れる・錠剤が飲み込みにくい】」
 対象の薬：【薬剤名・用法・日数】
-交付済みの薬を持参してもらい、粉砕して1回分ずつ分包した。
-粉砕・分包した期間：○日分（○/○〜○/○）
-理由：錠剤が飲み込みにくいため。飲むときの負担を軽くし、服薬を続けやすくする。
-次に薬が必要な日：○/○`,"通知にあるのは一包化や服薬カレンダーなどの整理で、粉砕は書かれていない"],
+交付済みの薬を持参してもらい、粉砕して、飲む時点ごとに一包化した。
+粉砕・一包化した期間：○日分（○/○〜○/○）
+理由：【飲み忘れが多く、自己管理が難しい】ため。錠剤の飲み込みにくさもある。飲む時点ごとにまとめ、日々の服薬管理をしやすくする。
+次に薬が必要な日：○/○`,"「飲みにくい」だけの理由では、服薬管理の支援にならない。通知に粉砕の言葉はない"],
  ["fuRec","1文で書く","理由を選ぶと、文が変わる",[],()=>`○○病院○○医師に一包化による服薬支援の了解を得た。持参薬（【薬剤名】ほか○剤）を○日分（○/○〜○/○）一包化して整理。理由：${EXR[exr]}`]],
  f:`出典：<a href="https://shirobon.net/medicalfee/latest/chozai/r08_chozai/r08c_sec2/r08c2_Y014_2.html" target="_blank" rel="noopener">令和8年 調剤報酬点数表 外来服薬支援料の告示・通知（しろぼんねっと）</a>。例文は、メモと通知をもとに作ったものです。【 】と○は書き換えてください。`},
 ma:{k:"fuTel",t:"麻薬管理指導加算",pl:[["22点"],["調剤後の電話などでの確認が必要",1]],
